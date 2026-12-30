@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+.netlify/
+
+# Separate mobile companion repo
+mobile/
+
+# Environment
+.env
+.env*.local
+!.env.example
+
+# Testing / Coverage
+coverage/
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+next-env.d.ts

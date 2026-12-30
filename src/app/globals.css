@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #070709;
+  --color-charcoal: #0e0f13;
+  --color-graphite: #16181f;
+  --color-pearl: #f5f7fa;
+  --color-silver: #b9c0cc;
+  --color-ice: #c8e1f5;
+  --color-lavender: #c7bef0;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), "Sora", var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-editorial: var(--font-manrope), "Manrope", var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-hover: rgba(255, 255, 255, 0.09);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-strong: rgba(255, 255, 255, 0.24);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --surface-obsidian: #070709;
+  --surface-charcoal: #0e0f13;
+}
+
+html {
+  background-color: var(--surface-obsidian);
+  color: #f5f7fa;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #070709;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(200, 225, 245, 0.09), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(199, 190, 240, 0.07), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(185, 192, 204, 0.06), transparent 50%),
+    linear-gradient(180deg, #070709 0%, #0b0c10 48%, #070709 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 22px;
+}
+
+.glass-panel-strong {
+  background: rgba(20, 22, 29, 0.72);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-highlight), 0 32px 80px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-radius: 24px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 36px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f5f7fa;
+  border-radius: 14px;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-input::placeholder {
+  color: rgba(185, 192, 204, 0.6);
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(200, 225, 245, 0.55);
+  box-shadow: 0 0 0 3px rgba(200, 225, 245, 0.12);
+}
+
+.btn-pearl {
+  background: linear-gradient(180deg, #ffffff 0%, #dce2ec 100%);
+  color: #090a0d;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 30px rgba(220, 226, 236, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.btn-pearl:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px rgba(220, 226, 236, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f5f7fa;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.checker-bg {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(135deg, #ffffff 0%, #d4dce8 48%, #a6b4c8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+
+.animate-scanline {
+  animation: scanline 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scanline {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Light Mode Theme */
+html[data-theme="light"] {
+  color-scheme: light;
+}
+html[data-theme="light"] body {
+  background-color: #f4f6fa;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(168, 206, 238, 0.32), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(196, 186, 240, 0.25), transparent 45%),
+    linear-gradient(180deg, #f8f9fc 0%, #eef2f8 100%);
+  color: #111520;
+}
+html[data-theme="light"] .glass-panel,
+html[data-theme="light"] .glass-panel-strong,
+html[data-theme="light"] .glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+html[data-theme="light"] .glass-input {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+  color-scheme: light;
+}
+html[data-theme="light"] .glass-input option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .glass-input::placeholder {
+  color: rgba(71, 85, 105, 0.7);
+}
+html[data-theme="light"] .text-pearl,
+html[data-theme="light"] .text-pearl\/90,
+html[data-theme="light"] .text-pearl\/85,
+html[data-theme="light"] .text-pearl\/80 {
+  color: #0f172a !important;
+}
+html[data-theme="light"] .text-silver,
+html[data-theme="light"] .text-silver\/90,
+html[data-theme="light"] .text-silver\/85,
+html[data-theme="light"] .text-silver\/80,
+html[data-theme="light"] .text-silver\/75,
+html[data-theme="light"] .text-silver\/70 {
+  color: #475569 !important;
+}
+html[data-theme="light"] .text-ice {
+  color: #1d4ed8 !important;
+}
+html[data-theme="light"] .text-lavender {
+  color: #6d28d9 !important;
+}
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/6,
+html[data-theme="light"] .bg-white\/\[0\.04\],
+html[data-theme="light"] .bg-white\/\[0\.06\],
+html[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/14,
+html[data-theme="light"] .border-white\/16 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] .btn-glass {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+html[data-theme="light"] header div[class*="backdrop-blur"],
+html[data-theme="light"] header nav[class*="backdrop-blur"],
+html[data-theme="light"] header a[class*="backdrop-blur"],
+html[data-theme="light"] header button[class*="backdrop-blur"],
+html[data-theme="light"] nav[aria-label="Mobile navigation"] > div {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1) !important;
+}
+html[data-theme="light"] .bg-black\/25 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+}
+html[data-theme="light"] .btn-pearl {
+  background: linear-gradient(180deg, #161b26 0%, #0b0e14 100%);
+  color: #f8f9fc;
+  border-color: #0b0e14;
+}
