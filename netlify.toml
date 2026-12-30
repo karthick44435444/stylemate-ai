@@ -2,5 +2,8 @@
   command = "npm run build"
   publish = ".next"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "LLM_PROVIDER,VISION_PROVIDER,BG_REMOVAL_PROVIDER,NEXT_PUBLIC_APP_NAME,NEXT_PUBLIC_APP_URL,GEMINI_VISION_MODEL,ADMIN_EMAILS"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
