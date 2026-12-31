@@ -45,8 +45,8 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
-          <Link href="/features" className="btn-pearl rounded-full px-4 py-1.5 text-sm font-medium">
-            Get the App
+          <Link href="/download" className="btn-pearl rounded-full px-4 py-1.5 text-sm font-medium">
+            Download App
           </Link>
         </div>
 
@@ -82,8 +82,8 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="mt-3 flex flex-col gap-2 border-t border-white/10 pt-3">
-                <Link href="/features" onClick={() => setOpen(false)} className="btn-pearl rounded-full px-4 py-2 text-center text-sm font-medium">
-                  Get the App
+                <Link href="/download" onClick={() => setOpen(false)} className="btn-pearl rounded-full px-4 py-2 text-center text-sm font-medium">
+                  Download App
                 </Link>
               </div>
             </div>

@@ -43,12 +43,12 @@ export default function PricingPage() {
             </ul>
 
             <Link
-              href="/contact"
+              href="/download"
               className={`mt-7 rounded-full px-4 py-2.5 text-center text-xs font-medium ${
                 plan.highlighted ? "btn-pearl" : "btn-glass"
               }`}
             >
-              Get the App
+              Download App
             </Link>
           </div>
         ))}
