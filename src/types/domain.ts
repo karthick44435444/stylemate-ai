@@ -215,6 +215,7 @@ export interface StylistOutfitRecommendation {
 }
 
 export interface ClothingAnalysisResult {
+  is_clothing_or_accessory?: boolean;
   name: string;
   category: WardrobeCategory;
   subcategory: string;

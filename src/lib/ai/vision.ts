@@ -4,6 +4,8 @@ import { ProviderNotConfiguredError, ProviderRequestError } from "./errors";
 import { getActiveVisionProvider } from "./providers";
 
 const analysisSchema = z.object({
+  is_clothing_or_accessory: z.boolean().default(false),
+  detected_subject: z.string().default(""),
   name: z.string().min(1).default("Clothing Item"),
   category: z.string().default("Accessories"),
   subcategory: z.string().default("General"),
@@ -39,9 +41,23 @@ function normalizeCategory(raw: string): WardrobeCategory {
   return "Accessories";
 }
 
-const ANALYSIS_PROMPT = `Analyze the clothing or fashion accessory item in this image and return ONLY valid JSON matching this schema:
+const ANALYSIS_PROMPT = `You are a STRICT fashion inventory validator for STYLEMATE AI.
+
+STEP 1 — Identify what the MAIN subject of the image actually is (write it in "detected_subject").
+STEP 2 — Decide "is_clothing_or_accessory":
+- Set "is_clothing_or_accessory": true ONLY if the image clearly shows an actual wearable garment, dress, footwear, or fashion accessory (Shirt, T-shirt, Dress, Top, Pants, Jeans, Track Pants, Shorts, Jacket, Hoodie, Shoes, Sneakers, Watch, Cap, Hat, Sunglasses, Bag, Belt, Jewelry).
+- Set "is_clothing_or_accessory": false for ALL non-fashion images, including:
+  * Animals or pets (cats, dogs, birds, etc.)
+  * Text images, quotes, memes, posters, screenshots, documents, receipts, logos
+  * Food, drinks, plants, furniture, rooms, cars, electronics, toys
+  * Landscapes, sky, abstract patterns, blank walls, blurry or unidentifiable images
+  * If you are UNSURE, ALWAYS set "is_clothing_or_accessory": false.
+
+Return ONLY valid JSON matching this schema:
 {
-  "name": "Short descriptive product name (3-6 words)",
+  "detected_subject": "What the image actually shows (e.g. 'Black cotton T-shirt' or 'Orange cat' or 'Text screenshot')",
+  "is_clothing_or_accessory": true or false,
+  "name": "Short descriptive product name (3-6 words, empty string if not clothing)",
   "category": "One of: ${WARDROBE_CATEGORIES.join(", ")}",
   "subcategory": "Specific type e.g. Oxford Shirt, Running Sneaker, Bomber Jacket",
   "colour": "Primary colour",

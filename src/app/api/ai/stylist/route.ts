@@ -149,6 +149,12 @@ export async function POST(req: Request) {
         ? err.publicMessage
         : sanitizePublicAiError(err instanceof Error ? err.message : "");
 
+    console.error("[/api/ai/stylist] failed:", {
+      provider: err instanceof ProviderRequestError ? err.provider : "unknown",
+      status: err instanceof ProviderRequestError ? err.status : undefined,
+      message: err instanceof Error ? err.message : String(err)
+    });
+
     return NextResponse.json({ error: msg }, { status: 502 });
   }
 }

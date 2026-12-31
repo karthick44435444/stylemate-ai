@@ -117,6 +117,12 @@ export async function POST(req: Request) {
         ? err.publicMessage
         : sanitizePublicAiError(err instanceof Error ? err.message : "");
 
+    console.error("[/api/ai/remove-bg] failed:", {
+      provider: err instanceof ProviderRequestError ? err.provider : "unknown",
+      status: err instanceof ProviderRequestError ? err.status : undefined,
+      message: err instanceof Error ? err.message : String(err)
+    });
+
     return NextResponse.json(
       {
         error: msg || "StyleMate AI could not remove the background. Your original image is preserved.",

@@ -75,67 +75,71 @@ export default function UploadClothesPage() {
   const runAutoPipeline = async (id: string, file: File) => {
     updateItem(id, {
       analyzing: true,
-      removingBg: true,
+      removingBg: false,
       analysisError: undefined,
       bgError: undefined,
       saveError: undefined,
       status: "processing"
     });
 
-    const analyzeTask = (async () => {
-      try {
-        const form = new FormData();
-        form.append("file", file);
-        const res = await fetch("/api/ai/analyze", { method: "POST", body: form });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "AI clothing analysis failed.");
+    try {
+      // STEP 1: Analyze FIRST to verify it's actually a dress/clothing item or accessory
+      const analyzeForm = new FormData();
+      analyzeForm.append("file", file);
+      const analyzeRes = await fetch("/api/ai/analyze", { method: "POST", body: analyzeForm });
+      const analyzeData = await analyzeRes.json();
+      if (!analyzeRes.ok) throw new Error(analyzeData.error ?? "StyleMate AI could not analyze this photo.");
 
-        const a = data.analysis as ClothingAnalysisResult;
+      const a = analyzeData.analysis as ClothingAnalysisResult;
+      if (a.is_clothing_or_accessory === false) {
         updateItem(id, {
           analyzing: false,
-          analysisDone: true,
-          analysis: a,
-          name: a.name,
-          category: a.category,
-          colour: a.colour,
-          style: a.style,
-          season: a.season,
-          occasion: a.occasion,
-          material: a.material,
-          fit: a.fit,
-          description: a.description
-        });
-      } catch (err) {
-        updateItem(id, {
-          analyzing: false,
-          analysisError: safeErrorMessage(err)
-        });
-      }
-    })();
-
-    const removeBgTask = (async () => {
-      try {
-        const form = new FormData();
-        form.append("file", file);
-        const res = await fetch("/api/ai/remove-bg", { method: "POST", body: form });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Background removal failed.");
-
-        updateItem(id, {
           removingBg: false,
-          bgDone: true,
-          transparentUrl: data.signedUrl ?? data.dataUrl ?? undefined
+          analysisDone: false,
+          status: "error",
+          analysisError: "No dress or accessory detected. Please re-upload a clear photo of clothing or an accessory."
         });
-      } catch (err) {
-        updateItem(id, {
-          removingBg: false,
-          bgError: safeErrorMessage(err)
-        });
+        toast("No dress or accessory detected. Please re-upload properly.", "error");
+        return;
       }
-    })();
 
-    await Promise.all([analyzeTask, removeBgTask]);
-    updateItem(id, { status: "ready" });
+      // Valid clothing/accessory detected — fill details silently & now remove background
+      updateItem(id, {
+        analyzing: false,
+        analysisDone: true,
+        removingBg: true,
+        analysis: a,
+        name: a.name,
+        category: a.category,
+        colour: a.colour,
+        style: a.style,
+        season: a.season,
+        occasion: a.occasion,
+        material: a.material,
+        fit: a.fit,
+        description: a.description
+      });
+
+      const bgForm = new FormData();
+      bgForm.append("file", file);
+      const bgRes = await fetch("/api/ai/remove-bg", { method: "POST", body: bgForm });
+      const bgData = await bgRes.json();
+      if (!bgRes.ok) throw new Error(bgData.error ?? "StyleMate AI could not remove the background.");
+
+      updateItem(id, {
+        removingBg: false,
+        bgDone: true,
+        transparentUrl: bgData.signedUrl ?? bgData.dataUrl ?? undefined,
+        status: "ready"
+      });
+    } catch (err) {
+      updateItem(id, {
+        analyzing: false,
+        removingBg: false,
+        status: "ready",
+        analysisError: safeErrorMessage(err)
+      });
+    }
   };
 
   const addFiles = async (fileList: FileList | null) => {
@@ -187,6 +191,11 @@ export default function UploadClothesPage() {
   const saveToWardrobe = async (item: ScanItem) => {
     if (!activeWorkspace) {
       toast("Connect Supabase and sign in to save items to your wardrobe.", "error");
+      return;
+    }
+    if (!item.name.trim() || !item.category.trim() || !item.colour.trim() || !item.occasion.trim()) {
+      toast("Product name, category, colour, and occasion are all required.", "error");
+      updateItem(item.id, { saveError: "Please fill in Product Name, Category, Colour, and Occasion." });
       return;
     }
     updateItem(item.id, { status: "saving", saveError: undefined });
