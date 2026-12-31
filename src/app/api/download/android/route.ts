@@ -1,30 +1,29 @@
 import { NextResponse } from "next/server";
 
-const DEFAULT_ANDROID_URL =
-  "https://expo.dev/accounts/karthick_master_boss/projects/stylemate-ai/builds/f5bc3053-96b1-4eae-9d47-df1797a329e4";
+// Direct APK artifact from latest finished EAS build (f5bc3053-96b1-4eae-9d47-df1797a329e4)
+const DEFAULT_ANDROID_APK_URL =
+  "https://expo.dev/artifacts/eas/Ie8FkGIYT_6HiO1fjmBKFwBcWdIJK1xs56x1uzUSGko.apk";
 
 /**
- * Always points to the latest StyleMate AI Android APK build.
- * Set NEXT_PUBLIC_APK_DOWNLOAD_URL on Netlify to a direct `.apk` URL (e.g. GitHub Releases
- * `StyleMate-AI.apk`) to trigger an instant direct download with zero code changes.
+ * Streams the Android APK directly with filename "StyleMate-AI.apk" (no EAS build page!).
+ * Override anytime via NEXT_PUBLIC_APK_DOWNLOAD_URL in Netlify env vars.
  */
 export async function GET() {
-  const target = (process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || DEFAULT_ANDROID_URL).trim();
+  const target = (process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL || DEFAULT_ANDROID_APK_URL).trim();
 
-  if (target.toLowerCase().endsWith(".apk")) {
-    try {
-      const upstream = await fetch(target, { redirect: "follow" });
-      if (upstream.ok && upstream.body) {
-        const headers = new Headers();
-        headers.set("Content-Type", "application/vnd.android.package-archive");
-        headers.set("Content-Disposition", 'attachment; filename="StyleMate-AI.apk"');
-        const length = upstream.headers.get("content-length");
-        if (length) headers.set("Content-Length", length);
-        return new NextResponse(upstream.body, { status: 200, headers });
-      }
-    } catch {
-      // fall through to redirect
+  try {
+    const upstream = await fetch(target, { redirect: "follow" });
+    if (upstream.ok && upstream.body) {
+      const headers = new Headers();
+      headers.set("Content-Type", "application/vnd.android.package-archive");
+      headers.set("Content-Disposition", 'attachment; filename="StyleMate-AI.apk"');
+      headers.set("Cache-Control", "no-store");
+      const length = upstream.headers.get("content-length");
+      if (length) headers.set("Content-Length", length);
+      return new NextResponse(upstream.body, { status: 200, headers });
     }
+  } catch {
+    // fallback redirect
   }
 
   return NextResponse.redirect(target, { status: 302 });
