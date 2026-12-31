@@ -153,46 +153,59 @@ CRITICAL RULES:
       throw new ProviderNotConfiguredError("Gemini Stylist", ["GEMINI_API_KEY"]);
     }
     const configuredModel = process.env.GEMINI_VISION_MODEL?.trim();
-    const candidates = configuredModel
-      ? [configuredModel]
-      : ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+    const candidates = Array.from(
+      new Set([configuredModel, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"].filter(Boolean) as string[])
+    );
 
     let lastMsg = "Gemini stylist request failed.";
     let lastStatus = 500;
+    const RETRYABLE_STATUSES = new Set([404, 429, 500, 502, 503, 504]);
 
     for (const model of candidates) {
       usedProvider = `gemini:${model}`;
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ parts: [{ text: userContent }] }],
-          generationConfig: {
-            temperature: 0.5,
-            responseMimeType: "application/json"
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ parts: [{ text: userContent }] }],
+            generationConfig: {
+              temperature: 0.5,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          lastStatus = res.status;
+          try {
+            const parsedErr = JSON.parse(errText) as { error?: { message?: string } };
+            lastMsg = parsedErr.error?.message ?? errText.replace(/\s+/g, " ").trim().slice(0, 200);
+          } catch {
+            lastMsg = errText.replace(/\s+/g, " ").trim().slice(0, 200);
           }
-        })
-      });
 
-      if (!res.ok) {
-        const errText = await res.text().catch(() => "");
-        lastStatus = res.status;
-        try {
-          const parsedErr = JSON.parse(errText) as { error?: { message?: string } };
-          lastMsg = parsedErr.error?.message ?? errText.replace(/\s+/g, " ").trim().slice(0, 200);
-        } catch {
-          lastMsg = errText.replace(/\s+/g, " ").trim().slice(0, 200);
+          if (res.status === 404) break; // jump to next fallback model
+          if (RETRYABLE_STATUSES.has(res.status)) {
+            if (attempt === 0) {
+              await new Promise((r) => setTimeout(r, 650));
+              continue; // quick automatic retry
+            }
+            break; // fall through to next fallback model
+          }
+          throw new ProviderRequestError("Gemini Stylist", `${model}: ${lastMsg}`, res.status);
         }
-        if (res.status === 404 && !configuredModel) continue;
-        throw new ProviderRequestError("Gemini Stylist", `${model}: ${lastMsg}`, res.status);
-      }
 
-      const data = (await res.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-      };
-      rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        const data = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (rawText) break;
+      }
       if (rawText) break;
     }
 

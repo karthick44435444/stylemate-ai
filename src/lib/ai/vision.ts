@@ -101,60 +101,70 @@ export async function analyzeClothingImage(input: {
       throw new ProviderNotConfiguredError("Gemini Vision", ["GEMINI_API_KEY"]);
     }
     const configuredModel = process.env.GEMINI_VISION_MODEL?.trim();
-    const candidates = configuredModel
-      ? [configuredModel]
-      : ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+    const candidates = Array.from(
+      new Set([configuredModel, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"].filter(Boolean) as string[])
+    );
 
     let lastStatus = 500;
     let lastMsg = "Gemini request failed.";
+    const RETRYABLE_STATUSES = new Set([404, 429, 500, 502, 503, 504]);
 
     for (const model of candidates) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: ANALYSIS_PROMPT },
-                {
-                  inline_data: {
-                    mime_type: input.mimeType,
-                    data: input.base64
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  { text: ANALYSIS_PROMPT },
+                  {
+                    inline_data: {
+                      mime_type: input.mimeType,
+                      data: input.base64
+                    }
                   }
-                }
-              ]
+                ]
+              }
+            ],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: "application/json"
             }
-          ],
-          generationConfig: {
-            temperature: 0.2,
-            responseMimeType: "application/json"
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          lastStatus = res.status;
+          lastMsg = parseProviderError(errText, `HTTP ${res.status}`);
+
+          if (res.status === 404) break; // move straight to next fallback model
+          if (RETRYABLE_STATUSES.has(res.status)) {
+            if (attempt === 0) {
+              await new Promise((r) => setTimeout(r, 650));
+              continue; // quick retry on same model
+            }
+            break; // fall through to next fallback model
           }
-        })
-      });
-
-      if (!res.ok) {
-        const errText = await res.text().catch(() => "");
-        lastStatus = res.status;
-        lastMsg = parseProviderError(errText, `HTTP ${res.status}`);
-        if (res.status === 404 && !configuredModel) {
-          continue;
+          throw new ProviderRequestError("Gemini Vision", `${model}: ${lastMsg}`, res.status);
         }
-        throw new ProviderRequestError("Gemini Vision", `${model}: ${lastMsg}`, res.status);
-      }
 
-      const data = (await res.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-      };
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) {
-        throw new ProviderRequestError("Gemini Vision", "Model returned an empty analysis response.");
-      }
+        const data = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) {
+          lastMsg = "Model returned an empty analysis response.";
+          break;
+        }
 
-      const parsed = analysisSchema.parse(extractJson(rawText));
-      return { ...parsed, category: normalizeCategory(parsed.category), provider: `gemini:${model}` };
+        const parsed = analysisSchema.parse(extractJson(rawText));
+        return { ...parsed, category: normalizeCategory(parsed.category), provider: `gemini:${model}` };
+      }
     }
 
     throw new ProviderRequestError("Gemini Vision", lastMsg, lastStatus);
