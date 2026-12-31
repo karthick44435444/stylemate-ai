@@ -12,12 +12,12 @@ const FOOTER_GROUPS = [
     ]
   },
   {
-    title: "App",
+    title: "Explore",
     links: [
-      { href: "/dashboard", label: "Overview" },
-      { href: "/dashboard/upload", label: "Upload Clothes" },
-      { href: "/dashboard/wardrobe", label: "My Wardrobe" },
-      { href: "/dashboard/stylist", label: "AI Outfit Chat" }
+      { href: "/features", label: "Features" },
+      { href: "/how-it-works", label: "How It Works" },
+      { href: "/ai-stylist", label: "AI Outfit Chat" },
+      { href: "/pricing", label: "Pricing" }
     ]
   },
   {

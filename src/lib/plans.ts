@@ -5,75 +5,72 @@ export const PLAN_DEFINITIONS: Record<SubscriptionPlan, PlanDefinition> = {
     id: "FREE",
     name: "Free",
     priceMonthly: 0,
-    wardrobeLimit: 25,
-    monthlyCredits: 10,
-    stylistLimit: "10 requests / mo",
+    wardrobeLimit: 50,
+    monthlyCredits: 25,
+    stylistLimit: "15 chats / day",
     features: [
-      "Up to 25 digital wardrobe items",
-      "AI clothing scanner & auto-categorization",
-      "10 AI stylist & try-on credits / month",
-      "Random outfit generator",
+      "10 wardrobe uploads per day",
+      "15 AI outfit chats per day",
+      "Auto clothing scanner & BG removal",
+      "Weather-aware outfit suggestions",
       "Private encrypted photo storage"
     ]
   },
   STARTER: {
     id: "STARTER",
     name: "Starter",
-    priceMonthly: 12,
-    wardrobeLimit: 100,
-    monthlyCredits: 60,
-    stylistLimit: "60 requests / mo",
+    priceMonthly: 49,
+    wardrobeLimit: 200,
+    monthlyCredits: 150,
+    stylistLimit: "50 chats / day",
+    highlighted: true,
     features: [
-      "Up to 100 digital wardrobe items",
-      "Background removal & transparent PNGs",
-      "60 monthly AI credits",
-      "Personal fashion profile & fit preferences",
-      "Saved outfits archive"
+      "Higher daily wardrobe uploads",
+      "50 AI outfit chats per day",
+      "Priority background removal",
+      "Saved outfits & favourites archive",
+      "Personal style & fit profile"
     ]
   },
   PRO: {
     id: "PRO",
     name: "Pro",
-    priceMonthly: 29,
-    wardrobeLimit: 500,
-    monthlyCredits: 200,
+    priceMonthly: 199,
+    wardrobeLimit: "Unlimited",
+    monthlyCredits: 600,
     stylistLimit: "Unlimited styling chat",
-    highlighted: true,
     features: [
-      "Up to 500 digital wardrobe items",
-      "200 monthly virtual try-on & AI credits",
-      "Single-garment swap try-on workflows",
-      "Weather & occasion-aware AI stylist",
-      "3D fashion viewer access"
+      "Unlimited digital wardrobe items",
+      "Unlimited AI outfit chat",
+      "Fastest AI analysis & BG removal",
+      "Full outfit history & lookbook",
+      "Priority support"
     ]
   },
   PREMIUM: {
     id: "PREMIUM",
     name: "Premium",
-    priceMonthly: 59,
+    priceMonthly: 199,
     wardrobeLimit: "Unlimited",
     monthlyCredits: 600,
     stylistLimit: "Priority AI queue",
     features: [
       "Unlimited wardrobe items",
-      "600 monthly AI credits",
-      "Priority virtual try-on processing",
-      "Advanced lookbook export & history",
-      "Early access to new 3D avatars"
+      "Unlimited AI outfit chat",
+      "Priority processing",
+      "Advanced lookbook history"
     ]
   },
   BUSINESS: {
     id: "BUSINESS",
     name: "Business",
-    priceMonthly: 149,
+    priceMonthly: 199,
     wardrobeLimit: "Unlimited",
     monthlyCredits: 2000,
-    stylistLimit: "Team & Store API ready",
+    stylistLimit: "Team & Store ready",
     features: [
       "Isolated fashion store workspaces",
       "Price, size, stock & collection management",
-      "2,000 monthly credits across team",
-      "Shareable product links foundation",
       "Role-based workspace permissions"
     ]
   }
@@ -82,9 +79,7 @@ export const PLAN_DEFINITIONS: Record<SubscriptionPlan, PlanDefinition> = {
 export const PLAN_LIST: PlanDefinition[] = [
   PLAN_DEFINITIONS.FREE,
   PLAN_DEFINITIONS.STARTER,
-  PLAN_DEFINITIONS.PRO,
-  PLAN_DEFINITIONS.PREMIUM,
-  PLAN_DEFINITIONS.BUSINESS
+  PLAN_DEFINITIONS.PRO
 ];
 
 export const CREDIT_COSTS = {

@@ -27,20 +27,19 @@ export default function AiStylistPublicPage() {
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {SAMPLE_PROMPTS.map((p) => (
-            <Link
+            <div
               key={p}
-              href="/dashboard/stylist"
-              className="glass-card px-4 py-3 text-sm text-pearl/90 transition hover:text-pearl"
+              className="glass-card px-4 py-3 text-sm text-pearl/90"
             >
               &ldquo;{p}&rdquo;
-            </Link>
+            </div>
           ))}
         </div>
       </div>
 
       <div className="mt-10">
-        <Link href="/dashboard/stylist" className="btn-pearl inline-block rounded-full px-6 py-3 text-sm font-medium">
-          Launch AI Stylist
+        <Link href="/features" className="btn-pearl inline-block rounded-full px-6 py-3 text-sm font-medium">
+          Available on the Mobile App
         </Link>
       </div>
     </div>

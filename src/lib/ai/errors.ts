@@ -66,6 +66,15 @@ export function sanitizePublicAiError(raw: string, status?: number): string {
   }
 
   if (
+    lower.includes("too_small") ||
+    lower.includes("zoderror") ||
+    lower.startsWith("[") ||
+    lower.startsWith("{")
+  ) {
+    return "No dress or accessory detected. Please upload a clear photo of clothing or an accessory.";
+  }
+
+  if (
     lower.includes("gemini") ||
     lower.includes("openai") ||
     lower.includes("gpt-") ||

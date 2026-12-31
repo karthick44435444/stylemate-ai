@@ -71,11 +71,11 @@ export default function HomePage() {
             transition={{ duration: 0.65, delay: 0.24 }}
             className="mt-8 flex flex-wrap gap-3.5"
           >
-            <Link href="/dashboard/upload" className="btn-pearl inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
+            <Link href="/how-it-works" className="btn-pearl inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
               <span>Upload Clothes</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/dashboard/stylist" className="btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
+            <Link href="/ai-stylist" className="btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
               <Sparkles className="h-4 w-4 text-lavender" />
               <span>Open AI Outfit Chat</span>
             </Link>
@@ -180,11 +180,11 @@ export default function HomePage() {
               Upload your first clothing photo and let AI take care of the details and background removal.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/register" className="btn-pearl rounded-full px-7 py-3 text-sm font-medium">
-                Get Started Free
+              <Link href="/features" className="btn-pearl rounded-full px-7 py-3 text-sm font-medium">
+                Explore the App
               </Link>
-              <Link href="/dashboard/wardrobe" className="btn-glass rounded-full px-7 py-3 text-sm font-medium">
-                Open Dashboard
+              <Link href="/how-it-works" className="btn-glass rounded-full px-7 py-3 text-sm font-medium">
+                How It Works
               </Link>
             </div>
           </div>

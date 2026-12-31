@@ -44,8 +44,8 @@ export default function HowItWorksPage() {
       </div>
 
       <div className="mt-12">
-        <Link href="/dashboard/upload" className="btn-pearl inline-block rounded-full px-6 py-3 text-sm font-medium">
-          Start Uploading
+        <Link href="/features" className="btn-pearl inline-block rounded-full px-6 py-3 text-sm font-medium">
+          Explore Features
         </Link>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { getActiveVisionProvider } from "./providers";
 const analysisSchema = z.object({
   is_clothing_or_accessory: z.boolean().default(false),
   detected_subject: z.string().default(""),
-  name: z.string().min(1).default("Clothing Item"),
+  name: z.string().default(""),
   category: z.string().default("Accessories"),
   subcategory: z.string().default("General"),
   colour: z.string().default("Unknown"),

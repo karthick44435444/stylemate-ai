@@ -63,12 +63,12 @@ export default function FeaturesPage() {
       </div>
 
       <div className="mt-12 flex items-center gap-3">
-        <Link href="/dashboard/upload" className="btn-pearl rounded-full px-6 py-3 text-sm font-medium">
-          Upload Clothes
+        <Link href="/how-it-works" className="btn-pearl rounded-full px-6 py-3 text-sm font-medium">
+          See How It Works
         </Link>
-        <Link href="/dashboard/stylist" className="btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
+        <Link href="/ai-stylist" className="btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
           <Lock className="h-4 w-4 text-ice" />
-          Try AI Outfit Chat
+          AI Outfit Chat
         </Link>
       </div>
     </div>

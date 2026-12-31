@@ -25,7 +25,8 @@ export async function removeBackground(input: {
       throw new ProviderNotConfiguredError("Bria AI", ["BRIA_API_KEY"]);
     }
 
-    const imageInput = input.imageUrl ?? input.imageBuffer.toString("base64");
+    const rawBase64 = input.imageBuffer.toString("base64").replace(/^data:[^;]+;base64,/, "");
+    const imageInput = input.imageUrl ?? rawBase64;
     const res = await fetch("https://engine.prod.bria-api.com/v2/image/edit/remove_background", {
       method: "POST",
       headers: {
