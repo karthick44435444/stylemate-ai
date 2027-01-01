@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Bookmark, Check, Scissors, Shirt, Sparkles, Upload } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Download, Scissors, Shirt, Sparkles, Upload } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 
 const STEPS = [
@@ -166,6 +166,44 @@ export default function HomePage() {
             );
           })}
         </div>
+      </section>
+
+      {/* DOWNLOAD APP */}
+      <section className="py-12">
+        <Reveal>
+          <div className="glass-panel-strong flex flex-col items-center justify-between gap-8 px-7 py-10 sm:flex-row sm:px-10">
+            <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+              <img
+                src="/logo-mark.png"
+                alt="STYLEMATE AI"
+                className="h-20 w-20 shrink-0 rounded-[22px] shadow-2xl ring-1 ring-white/15"
+              />
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ice">Mobile App · v1.0.0</p>
+                <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-pearl sm:text-3xl">
+                  STYLEMATE AI
+                </h2>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-silver">
+                  Snap clothes, auto-tag details, chat for weather-smart outfits, and get daily style reminders right on your phone.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex shrink-0 flex-col items-center gap-2.5 sm:items-end">
+              <a
+                href="/api/download/android"
+                download="StyleMate-AI.apk"
+                className="btn-pearl inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download App (APK)</span>
+              </a>
+              <Link href="/download" className="text-xs text-silver/80 transition hover:text-pearl">
+                Or scan QR code →
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* CTA */}

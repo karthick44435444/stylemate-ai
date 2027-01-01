@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-// Direct APK artifact from latest finished EAS build (f5bc3053-96b1-4eae-9d47-df1797a329e4)
+// Direct APK artifact from latest finished EAS build (83cecdea-122a-4a5d-9bf8-948abd458abe)
 const DEFAULT_ANDROID_APK_URL =
-  "https://expo.dev/artifacts/eas/Ie8FkGIYT_6HiO1fjmBKFwBcWdIJK1xs56x1uzUSGko.apk";
+  "https://expo.dev/artifacts/eas/Nt33K_tpFMCztD7PVBg0_1vAXtkMaI7UnlJEwOgu6Pk.apk";
 
 /**
  * Streams the Android APK directly with filename "StyleMate-AI.apk" (no EAS build page!).
